@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yummy Food Blog</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #000000;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      border-bottom: 1px solid #eee;
+    }
+    .navbar .logo {
+      font-size: 28px;
+      font-weight: bold;
+      font-family: Georgia, serif;
+    }
+    .navbar .logo span {
+      font-size: 12px;
+      display: block;
+      font-weight: normal;
+    }
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    .hero {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 60px 60px;
+    }
+    .hero .card {
+      flex: 1;
+      text-align: center;
+    }
+    .hero .card img {
+      width: 100%;
+      border-radius: 6px;
+      height: 400px;
+      object-fit: cover;
+    }
+    .hero .card h3 {
+      margin-top: 15px;
+      font-size: 18px;
+    }
+    .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.left {
+  flex: 1 1 55%;
+}
+
+.left img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.right {
+  flex: 1 1 40%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.recipe-card {
+  display: flex;
+  gap: 15px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  align-items: flex-start;
+}
+
+.recipe-card img {
+  width: 100px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.recipe-content h3 {
+  margin: 5px 0;
+  font-size: 18px;
+  color: #000000;
+}
+
+.recipe-content p {
+  font-size: 14px;
+  color: #000000;
+}
+.tabs {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 30px;
+  padding-left: 10px;
+}
+
+.tab {
+  padding: 10px 20px;
+  background-color: transparent;
+  border: none;
+  border-bottom: 4px solid transparent;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #000000;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+.card {
+  text-align: center;
+  padding: 10px;
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+
+}
+
+.card h4 {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #000000;
+}
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: space-between;
+}
+
+.circle-card {
+  background: white;
+  display: flex;
+  flex: 1 1 calc(50% - 15px);
+  align-items: center;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.circle-card img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-right: 20px;
+}
+
+.card-content h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card-content p {
+  font-size: 14px;
+  color: #000000;
+  line-height: 1.4;
+}
+.footer {
+  background-color: #f1f3f7;
+  padding: 50px 30px;
+  font-family: 'Arial', sans-serif;
+  color: #333;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+/* Left Side */
+.footer-left {
+  flex: 1 1 45%;
+}
+
+.footer-left h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.footer-left h2 i {
+  margin-right: 10px;
+  font-size: 28px;
+}
+
+.footer-left h2 span {
+  font-size: 14px;
+  font-style: italic;
+  margin-left: 8px;
+  color: #555;
+}
+
+.footer-left p {
+  font-size: 14px;
+  color: #666;
+  margin: 10px 0;
+}
+
+.footer-left .copyright {
+  margin-top: 20px;
+  font-size: 13px;
+  color: #999;
+}
+
+.footer-left .copyright a {
+  color: #007bff;
+  text-decoration: none;
+}
+.footer-right {
+  flex: 1 1 45%;
+}
+
+.footer-right h3 {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.newsletter {
+  display: flex;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+.newsletter input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  font-size: 14px;
+}
+
+.newsletter button {
+  background-color: #ff7b00;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo"><span><img src="img/a" alt=""></span></div>
+    <ul>
+      <li class="active">Home</li>
+      <li>Pages</li>
+      <li>Recipes</li>
+      <li>Best Of</li>
+      <li>Contact</li>
+    </ul>
+  </div>
+  <div class="hero">
+    <div class="card">
+      <img src="img/c" alt="Carrot Cake">
+      <h3>Raw Vegan Carrot Cake Bites with Avocado</h3>
+    </div>
+    <div class="card">
+      <img src="img/b" alt="Salad">
+      <h3>Fresh Summer Salad with Tomatoes</h3>
+    </div>
+    <div class="card">
+      <img src="img/d" alt="Beef Burger">
+      <h3>Beef Burger with French Fries and Salad</h3>
+    </div>
+  </div>
+  <div class="container">
+    <div class="left">
+      <img src="img/e" alt="Soup Bowl" />
+    </div>
+    <div class="right">
+      <div class="recipe-card">
+        <img src="img/f" alt="Lasagna Soup" />
+        <div class="recipe-content">
+          <span class="tag vegan"></span>
+          <h3>One Pot Weeknight Lasagna Soup Recipe</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </div>
+      </div>
+
+      <div class="recipe-card">
+        <img src="img/g" alt="Mushroom Soup" />
+        <div class="recipe-content">
+          <span class="tag meat"></span>
+          <h3>Veggie soup with Mushrooms</h3>
+          <p>Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </div>
+      </div>
+
+      <div class="recipe-card">
+        <img src="img/h" alt="Caramel Ice Cream" />
+        <div class="recipe-content">
+          <span class="tag dessert"></span>
+          <h3>Caramel Ice Cream with Berries</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </div>
+      </div>
+            <div class="recipe-card">
+        <img src="img/i" alt="Caramel Ice Cream" />
+        <div class="recipe-content">
+          <span class="tag dessert"></span>
+          <h3>Caramel Ice Cream with Berries</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </div>
+      </div>
+  
+    </div>
+  </div>
+    <div class="tabs">
+    <button class="tab active">Vegetarian</button>
+    <button class="tab">Most popular</button>
+    <button class="tab">Meat Lover</button>
+    <button class="tab">Gluten Free</button>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <img src="img/j" alt="Burger" />
+      <h4>Sunday Brunch: Spaghetti and Eggs Recipe</h4>
+    </div>
+    <div class="card">
+      <img src="img/l" alt="Pizza" />
+      <h4>Sunday Brunch: Spaghetti and Eggs Recipe</h4>
+    </div>
+    <div class="card">
+      <img src="img/m" alt="Soup" />
+      <h4>Sunday Brunch: Spaghetti and Eggs Recipe</h4>
+    </div>
+    <div class="card">
+      <img src="img/n" alt="Salmon" />
+      <h4>Sunday Brunch: Spaghetti and Eggs Recipe</h4>
+    </div>
+    <div class="card">
+      <img src="img/i" alt="Dessert" />
+      <h4>Sunday Brunch: Spaghetti and Eggs Recipe</h4>
+    </div>
+  </div>
+  <div class="card-row">
+    <div class="circle-card">
+      <img src="img/o.webp" alt="Fruit" />
+      <div class="card-content">
+        <h3>Sunday Brunch: Spaghetti and Eggs Recipe</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>
+    </div>
+    <div class="circle-card">
+      <img src="img/p" alt="Cookies" />
+      <div class="card-content">
+        <h3>Sunday Brunch: Spaghetti and Eggs Recipe</h3>
+        <p>Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida.</p>
+      </div>
+    </div>
+  </div>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <h2><i class="fas fa-drumstick-bite"></i> <span><img src="img/q.webp" alt=""></span></h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</p>
+    </div>
+    <div class="footer-right">
+      <h3>Subscribe to our newsletter</h3>
+      <div class="newsletter">
+        <input type="email" placeholder="Your e-mail" />
+        <button>Subscribe</button>
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>
